@@ -1,0 +1,69 @@
+Last login: Sun Apr  5 16:10:49 on ttys000
+ahmeterdogan@Ahmets-MacBook-Pro ~ % ssh bootcamp-web
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Sun Apr  5 14:38:28 2026 from 178.230.24.2
+[ec2-user@ip-172-31-69-86 ~]$ curl -I http://100.31.104.194
+^C
+[ec2-user@ip-172-31-69-86 ~]$ exit
+logout
+Connection to 100.31.104.194 closed.
+ahmeterdogan@Ahmets-MacBook-Pro ~ % echo "This is a test for the lab" > lab-test.txt
+ahmeterdogan@Ahmets-MacBook-Pro ~ % scp lab-test.txt bootcamp-web:~/
+lab-test.txt                                                                          100%   27     0.2KB/s   00:00    
+ahmeterdogan@Ahmets-MacBook-Pro ~ % ssh bootcamp-web
+   ,     #_
+   ~\_  ####_        Amazon Linux 2023
+  ~~  \_#####\
+  ~~     \###|
+  ~~       \#/ ___   https://aws.amazon.com/linux/amazon-linux-2023
+   ~~       V~' '->
+    ~~~         /
+      ~~._.   _/
+         _/ _/
+       _/m/'
+Last login: Sun Apr  5 14:39:54 2026 from 178.230.24.2
+[ec2-user@ip-172-31-69-86 ~]$ ls
+lab-test.txt
+[ec2-user@ip-172-31-69-86 ~]$ grep "^PasswordAuthentication" /etc/ssh/sshd_config
+grep: /etc/ssh/sshd_config: Permission denied
+[ec2-user@ip-172-31-69-86 ~]$ sudo grep "PasswordAuthentication" /etc/ssh/sshd_config
+# Explicitly disable PasswordAuthentication. By presetting it, we
+PasswordAuthentication no
+# PasswordAuthentication.  Depending on your PAM configuration,
+# PAM authentication, then enable this but set PasswordAuthentication
+[ec2-user@ip-172-31-69-86 ~]$ mkdir ~/Desktop/lab-submission
+mkdir: cannot create directory ‘/home/ec2-user/Desktop/lab-submission’: No such file or directory
+[ec2-user@ip-172-31-69-86 ~]$ exit
+logout
+Connection to 100.31.104.194 closed.
+ahmeterdogan@Ahmets-MacBook-Pro ~ % mkdir ~/Desktop/lab-submission
+ahmeterdogan@Ahmets-MacBook-Pro ~ % cp ~/.ssh/config ~/Desktop/lab-submission/ssh-config.txt
+cp ~/connect-bootcamp.sh ~/Desktop/lab-submission/
+cp ~/ssh-troubleshooting-guide.md ~/Desktop/lab-submission/
+cp: /Users/ahmeterdogan/connect-bootcamp.sh: No such file or directory
+cp: /Users/ahmeterdogan/ssh-troubleshooting-guide.md: No such file or directory
+ahmeterdogan@Ahmets-MacBook-Pro ~ % nano ~/connect-bootcamp.sh
+ahmeterdogan@Ahmets-MacBook-Pro ~ % nano ~/ssh-troubleshooting-guide.md,
+ahmeterdogan@Ahmets-MacBook-Pro ~ % nano ~/ssh-troubleshooting-guide.md
+ahmeterdogan@Ahmets-MacBook-Pro ~ % cp ~/connect-bootcamp.sh ~/Desktop/lab-submission/
+cp ~/ssh-troubleshooting-guide.md ~/Desktop/lab-submission/
+chmod +x ~/Desktop/lab-submission/connect-bootcamp.sh
+ahmeterdogan@Ahmets-MacBook-Pro ~ % ls -l ~/Desktop/lab-submission,
+ls: /Users/ahmeterdogan/Desktop/lab-submission,: No such file or directory
+ahmeterdogan@Ahmets-MacBook-Pro ~ % ls -l ~/Desktop/lab-submission
+total 24
+-rwxr-xr-x  1 ahmeterdogan  staff   71 Apr  5 16:44 connect-bootcamp.sh
+-rw-------  1 ahmeterdogan  staff  157 Apr  5 16:43 ssh-config.txt
+-rw-r--r--  1 ahmeterdogan  staff  417 Apr  5 16:44 ssh-troubleshooting-guide.md
+ahmeterdogan@Ahmets-MacBook-Pro ~ % nano ~/Desktop/lab-submission/security-matrix.md
+ahmeterdogan@Ahmets-MacBook-Pro ~ % nano ~/Desktop/lab-submission/README.md
+ahmeterdogan@Ahmets-MacBook-Pro ~ % 
